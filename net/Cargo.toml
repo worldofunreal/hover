@@ -1,0 +1,13 @@
+[package]
+name = "hover-net"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Authoritative lockstep input relay for Hover"
+
+[dependencies]
+tungstenite = "0.24"
+serde_json = "1"
+
+[profile.release]
+opt-level = 2

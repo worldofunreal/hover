@@ -1,0 +1,8 @@
+Package {
+    name: "flight"
+    src: "."
+    caps: []
+    ffi: Ffi {
+        symbols: ["*"]
+    }
+}

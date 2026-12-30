@@ -1,0 +1,28 @@
+namespace flight
+
+@export("motor")
+pub fn motor(rpm: f64, target: f64, dt: f64) -> f64 {
+    rpm + (target - rpm) * (dt / 0.06)
+}
+
+@export("rate")
+pub fn rate(w: f64, target: f64, dt: f64) -> f64 {
+    w + (target - w) * (dt / 0.08)
+}
+
+@export("thrust")
+pub fn thrust(rpm: f64) -> f64 {
+    19.62 * rpm * rpm
+}
+
+@export("drag")
+pub fn drag(v: f64, wind: f64) -> f64 {
+    let d: f64 = v - wind
+    -0.35 * d - 0.04 * d * d.abs()
+}
+
+@export("control")
+pub fn control(error: f64, gain: f64, limit: f64) -> f64 {
+    let u: f64 = error * gain
+    if u > limit { limit } else if u < -limit { -limit } else { u }
+}
