@@ -132,7 +132,7 @@ function step(s, u, i, t) {
 
 export async function initFlight() {
   const mod = await WebAssembly.instantiate(
-    bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes),
+    decodeWasm(bytes),
     {},
   );
   const e = mod.instance.exports;
@@ -140,6 +140,17 @@ export async function initFlight() {
   if (missing.length) throw new Error('flight.wasm missing export(s): ' + missing.join(', '));
   X = { motor: e.motor, rate: e.rate, thrust: e.thrust, drag: e.drag, control: e.control };
   return step;
+}
+
+function decodeWasm(source) {
+  if (source instanceof Uint8Array) return source;
+  if (typeof source !== 'string') return new Uint8Array(source);
+  const comma = source.indexOf(',');
+  const base64 = comma >= 0 ? source.slice(comma + 1) : source;
+  const binary = atob(base64);
+  const result = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) result[i] = binary.charCodeAt(i);
+  return result;
 }
 
 export { step };

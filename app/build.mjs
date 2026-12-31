@@ -33,7 +33,7 @@ const result = await build({
   metafile: true,
   define: { 'process.env.NODE_ENV': '"production"' },
   loader: {
-    '.wasm': 'binary',
+    '.wasm': 'dataurl',
     '.glb': 'binary',
     '.fbx': 'binary',
     '.hdr': 'binary',

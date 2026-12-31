@@ -9,7 +9,7 @@ const built = esbuild.buildSync({
   bundle: true,
   platform: 'node',
   format: 'cjs',
-  loader: { '.wasm': 'binary' },
+  loader: { '.wasm': 'dataurl' },
   write: false,
 });
 const mod = { exports: {} };
